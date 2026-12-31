@@ -21,8 +21,8 @@ I'm Hasan, an indie builder in Indonesia. This year an AI agent and I shipped ga
 
 ## Demo
 
-- Live site: [LIVE]
-- Code: [REPO]
+- Live site: https://hasannulhuda8.github.io/2026-archive/
+- Code: https://github.com/hasannulhuda8/2026-archive
 
 ## Journey
 
