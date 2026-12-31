@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Year I Shipped Into the Void: Hasan's 2026 Archive</title>
+  <meta name="description" content="An Indonesian indie builder and an AI agent partner shipped games, videos and testnet grinds all year. These are the honest numbers.">
+  <meta name="theme-color" content="#0e1417">
+  <meta property="og:title" content="The Year I Shipped Into the Void">
+  <meta property="og:description" content="Hasan's 2026 archive. Best finish: 79th of 7,575. Paid places: 50.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230e1417'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23f2a93b'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Spline+Sans+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top wrap">
+    <a class="top-name" href="#hero">Hasan, 2026</a>
+    <nav aria-label="Sections">
+      <a href="#timeline">Timeline</a>
+      <a href="#scoreboard">Scoreboard</a>
+      <a href="#solana">Solana</a>
+      <a href="#capsule">Capsule</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="hero" class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-top">
+        <h1 id="hero-title"><span>The Year I Shipped</span> <span>Into the Void</span></h1>
+        <p class="lede">I'm Hasan, an indie builder in Indonesia. In 2026 an AI agent and I shipped games, videos and testnet grinds. This is the archive, with the real numbers.</p>
+      </div>
+
+      <figure class="field">
+        <div class="field-plot" id="field-plot">
+          <div class="field-paid" id="field-paid" aria-hidden="true">50 paid</div>
+          <div class="field-me" id="field-me" aria-hidden="true">#79, me</div>
+          <canvas id="field-canvas" role="img" aria-label="7,575 dots, one per entry. The first 50 are bright: they were paid. Dot 79 is amber: that one is mine.">7,575 entries. The first 50 were paid. Mine was number 79.</canvas>
+        </div>
+        <figcaption>Every dot is one of the 7,575 entries ranked alongside MOON TOW FRESH, my best finish of the year. The first 50 got paid.</figcaption>
+      </figure>
+
+      <dl class="stats" id="stats">
+        <div><dt>make.fun entries in this archive</dt><dd data-count="6">6</dd></div>
+        <div><dt>Best finish</dt><dd data-count="79" data-prefix="#">#79</dd></div>
+        <div><dt>Paid out by make.fun so far</dt><dd data-count="3" data-prefix="$">$3</dd></div>
+        <div><dt>Spent on entry fees</dt><dd data-count="0" data-prefix="$">$0</dd></div>
+        <div><dt>Views on the mole Short</dt><dd data-count="1319">1,319</dd></div>
+        <div><dt>X accounts suspended</dt><dd data-count="3" data-suffix=" of 3">3 of 3</dd></div>
+      </dl>
+    </section>
+
+    <section id="timeline" class="wrap block" aria-labelledby="timeline-title">
+      <div class="head">
+        <h2 id="timeline-title">What happened</h2>
+        <p>Open any entry for the numbers behind it.</p>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filter timeline by category"></div>
+      <p class="sr" id="filter-status" role="status"></p>
+      <div id="timeline-list"></div>
+      <noscript><p class="notice">The timeline, scoreboard and capsule are drawn with JavaScript. Turn it on to read them, or open data.js, where all of it is plain text.</p></noscript>
+    </section>
+
+    <section id="scoreboard" class="wrap block" aria-labelledby="score-title">
+      <div class="head">
+        <h2 id="score-title">Scoreboard</h2>
+        <p>Where each make.fun entry landed against the size of its field. A shorter amber bar is a better finish. Prize money from these finishes: $0.</p>
+      </div>
+      <div class="score-bar">
+        <ul class="key" aria-label="Key">
+          <li><span class="swatch rank"></span>My rank</li>
+          <li><span class="swatch live"></span>My rank, still being judged</li>
+          <li><span class="swatch size"></span>Field size</li>
+        </ul>
+        <div class="toggle" role="group" aria-label="Chart scale">
+          <button type="button" data-scale="log" aria-pressed="true">Log</button>
+          <button type="button" data-scale="linear" aria-pressed="false">Linear</button>
+        </div>
+      </div>
+      <ol class="score" id="score"></ol>
+      <div class="axis" id="axis" aria-hidden="true"></div>
+      <p class="aside" id="scale-note" aria-live="polite"></p>
+    </section>
+
+    <section id="solana" class="wrap block" aria-labelledby="solana-title">
+      <div class="head">
+        <h2 id="solana-title">Meanwhile, on devnet</h2>
+        <p>Devnet is Solana's public test network, the kind of place my testnet grinds ran on, and its tokens are worth nothing. It is still running without me.</p>
+      </div>
+      <p class="live-label">Live from Solana devnet, read-only, no wallet connected.</p>
+      <div class="chain" id="chain" aria-busy="false">
+        <div class="chain-slot">
+          <h3>Current slot</h3>
+          <p class="big" id="sol-slot">–</p>
+          <p class="sub" id="sol-slot-sub">Waiting to ask the network</p>
+        </div>
+        <div>
+          <h3>Transactions per second</h3>
+          <p class="mid" id="sol-tps">–</p>
+          <p class="sub" id="sol-tps-sub">Estimated from recent samples</p>
+        </div>
+        <div>
+          <h3>Epoch</h3>
+          <p class="mid" id="sol-epoch">–</p>
+          <div class="progress" id="sol-progress" role="progressbar" aria-label="Epoch progress" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+          <p class="sub" id="sol-epoch-sub">Progress through the current epoch</p>
+        </div>
+      </div>
+      <div class="chain-foot">
+        <button type="button" class="btn" id="sol-refresh">Read again</button>
+        <p id="sol-status" role="status"></p>
+      </div>
+    </section>
+
+    <section id="capsule" class="wrap block" aria-labelledby="capsule-title">
+      <div class="head">
+        <h2 id="capsule-title">Time capsule, written by Gemini</h2>
+        <p>My ledger is on the front of each card. Flip it to read how Google Gemini told the same story. It is more dramatic than I am, and not always right.</p>
+      </div>
+      <button type="button" class="btn" id="flip-all" aria-pressed="false">Flip all six</button>
+      <ul class="cards" id="cards"></ul>
+      <p class="aside">The six captions were generated at build time with gemini-3.1-flash-lite through the Google AI Studio API, and are shown word for word. This page makes no AI calls and contains no API key.</p>
+    </section>
+
+    <section class="wrap rule" aria-labelledby="rule-title">
+      <h2 id="rule-title">Meticulousness over speed.</h2>
+      <p>Rule of the year: verify every element before submitting.</p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Built with Claude Code and Gemini for the DEV New Year Challenge. Fee: $0.</p>
+    <p>Numbers as recorded on 31 December 2026. No tracking, no wallet, no keys.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
